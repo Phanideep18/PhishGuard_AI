@@ -6,6 +6,7 @@ import { defineConfig, loadEnv } from 'vite';
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '');
   return {
+    base: '/PhishGuard_AI/',
     plugins: [react(), tailwindcss()],
     server: {
       proxy: {

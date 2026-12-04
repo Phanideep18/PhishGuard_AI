@@ -1,5 +1,18 @@
 # React + Vite
 
+## Deploying to GitHub Pages
+
+The GitHub Actions workflow builds and deploys this frontend whenever changes
+are pushed to `main`. In the repository settings, open **Pages** and set the
+build and deployment source to **GitHub Actions**. The site will be available
+at `https://phanideep18.github.io/PhishGuard_AI/`.
+
+GitHub Pages hosts static files only. To use live URL and QR scanning, deploy
+the backend separately, then add a repository Actions variable named
+`VITE_API_BASE_URL` with its public HTTPS URL under **Settings → Secrets and
+variables → Actions → Variables**. Otherwise, use the frontend's Preview
+Adapter.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
