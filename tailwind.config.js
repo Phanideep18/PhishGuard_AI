@@ -1,0 +1,55 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
+  theme: {
+    extend: {
+      colors: {
+        'guard-canvas': '#F6F8FB',
+        'guard-surface': '#FFFFFF',
+        'guard-subtle': '#EEF2F7',
+        'guard-border': '#DCE3EC',
+        'guard-navy': '#0F1D36',
+        'guard-slate': '#475569',
+        'guard-muted': '#64748B',
+        'guard-accent': '#0F766E',
+        'guard-accent-hover': '#115E59',
+        'guard-accent-soft': '#E6F6F4',
+        'risk-high': '#B91C1C',
+        'risk-high-bg': '#FEF2F2',
+        'risk-high-border': '#FECACA',
+        'risk-review': '#B45309',
+        'risk-review-bg': '#FFFBEB',
+        'risk-review-border': '#FDE68A',
+        'risk-low': '#047857',
+        'risk-low-bg': '#ECFDF5',
+        'risk-low-border': '#A7F3D0',
+      },
+      fontFamily: {
+        sans: [
+          'system-ui',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"Segoe UI"',
+          'Roboto',
+          '"Helvetica Neue"',
+          'Arial',
+          'sans-serif',
+        ],
+        mono: [
+          'ui-monospace',
+          'SFMono-Regular',
+          'Menlo',
+          'Monaco',
+          'Consolas',
+          '"Liberation Mono"',
+          'monospace',
+        ],
+      },
+      boxShadow: {
+        card: '0 1px 2px 0 rgba(15, 29, 54, 0.04), 0 6px 20px -6px rgba(15, 29, 54, 0.06)',
+        'card-sm': '0 1px 2px 0 rgba(15, 29, 54, 0.05)',
+      },
+    },
+  },
+  plugins: [],
+};

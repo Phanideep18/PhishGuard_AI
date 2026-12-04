@@ -1,0 +1,102 @@
+/*
+ * PhishGuard AI — Design System Tokens & Reusable UI Patterns
+ * ---------------------------------------------------------------------------
+ * Palette ("Signal & Trust" Light Theme):
+ *   - Canvas:  #F6F8FB (guard-canvas) | Surface: #FFFFFF (guard-surface)
+ *   - Ink:     #0F1D36 (guard-navy)   | Muted:   #64748B (guard-muted)
+ *   - Accent:  #0F766E (guard-accent) | Border:  #DCE3EC (guard-border)
+ *   - Risk Tiers (label + color paired):
+ *       High Risk     -> #B91C1C on #FEF2F2 (border #FECACA)
+ *       Review Needed -> #B45309 on #FFFBEB (border #FDE68A)
+ *       Lower Risk    -> #047857 on #ECFDF5 (border #A7F3D0)
+ *
+ * Reusable Pattern Contracts:
+ *   - Card (.pg-card): Crisp white surface (#FFFFFF), 1px solid #DCE3EC border,
+ *     16px radius, restrained elevation shadow, generous internal padding.
+ *   - Badge (.pg-badge): Compact pill (rounded-full), 1px semantic border,
+ *     12px semibold label paired with a status dot or Lucide icon.
+ *   - Button (.pg-btn-primary / .pg-btn-secondary): 44px min tap height,
+ *     10px radius, deep teal fill with white label (primary) or crisp white
+ *     with #DCE3EC border (secondary), visible 2px teal focus-visible ring.
+ *   - Input (.pg-input): 46px min height, crisp white fill, 1px #DCE3EC border,
+ *     deep navy text, teal focus ring, red border override on validation error.
+ */
+
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  html {
+    color-scheme: light;
+    background-color: #F6F8FB;
+    color: #0F1D36;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #F6F8FB;
+    color: #0F1D36;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0F766E;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .pg-card {
+    @apply bg-guard-surface border border-guard-border rounded-2xl shadow-card;
+  }
+
+  .pg-card-muted {
+    @apply bg-guard-subtle/60 border border-guard-border rounded-xl;
+  }
+
+  .pg-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border whitespace-nowrap;
+  }
+
+  .pg-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-guard-accent hover:bg-guard-accent-hover text-white text-sm font-semibold transition-colors cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed shadow-card-sm;
+  }
+
+  .pg-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-guard-surface hover:bg-guard-subtle text-guard-navy border border-guard-border text-sm font-medium transition-colors cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed;
+  }
+
+  .pg-input {
+    @apply w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-guard-surface border border-guard-border text-guard-navy placeholder:text-guard-muted text-sm transition-colors focus:border-guard-accent focus:outline-none;
+  }
+}
+
+@keyframes pg-scan-sweep {
+  0% {
+    transform: translateY(0%);
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0.25;
+  }
+}
+
+.pg-scan-beam {
+  animation: pg-scan-sweep 2.1s ease-in-out infinite;
+}
+
+.pg-dot-grid {
+  background-image: radial-gradient(rgba(15, 29, 54, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
